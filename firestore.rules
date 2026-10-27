@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Users collection:
+    // Any authenticated user can read basic user info or create/update their own profile
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // Events collection:
+    // Any authenticated user can view events
+    // Only the organizer who created the event can update/delete it
+    match /events/{eventId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.organizerId == request.auth.uid;
+      allow update, delete: if isAuthenticated() && resource.data.organizerId == request.auth.uid;
+    }
+
+    // Mementos collection:
+    // Anyone authenticated can look up a memento by token/id to claim or view
+    // Organizers can create mementos
+    // Recipients can claim an unclaimed memento by attaching their recipientId
+    match /mementos/{mementoId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.organizerId == request.auth.uid;
+      allow update: if isAuthenticated() && (
+        // Organizer can update their own memento
+        resource.data.organizerId == request.auth.uid ||
+        // Or a recipient claiming an unclaimed memento
+        (resource.data.status == "ISSUED" && request.resource.data.recipientId == request.auth.uid && request.resource.data.status == "CLAIMED")
+      );
+      allow delete: if isAuthenticated() && resource.data.organizerId == request.auth.uid;
+    }
+  }
+}

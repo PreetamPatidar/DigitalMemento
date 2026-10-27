@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0F172A</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary">#1A237E</color>
+    <color name="primary_variant">#0D47A1</color>
+    <color name="secondary">#D4AF37</color>
+    <color name="surface">#1E293B</color>
+    <string name="app_name">Digital Memento</string>
+    <string name="app_tagline">Digital Event Appreciation Platform</string>
+    <string name="default_web_client_id" translatable="false">739312574276-j11qdemn1c6il1c5flf805eaeosfnap5.apps.googleusercontent.com</string>
+    <string name="firebase_database_url" translatable="false">https://quotology-16c92-default-rtdb.firebaseio.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">739312574276</string>
+    <string name="google_api_key" translatable="false">AIzaSyBwlP1XlxMKB02n0oVgvgRBi_JedwVCvWg</string>
+    <string name="google_app_id" translatable="false">1:739312574276:android:62388df2b5fd66597b8111</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBwlP1XlxMKB02n0oVgvgRBi_JedwVCvWg</string>
+    <string name="google_storage_bucket" translatable="false">quotology-16c92.firebasestorage.app</string>
+    <string name="project_id" translatable="false">quotology-16c92</string>
+    <style name="Theme.DigitalMemento" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+    </style>
+</resources>
